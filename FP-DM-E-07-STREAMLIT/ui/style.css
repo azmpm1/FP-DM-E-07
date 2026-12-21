@@ -1,0 +1,195 @@
+/* Nilai light-dark() mengikuti color-scheme yang dipilih melalui Settings Streamlit. */
+.stApp {
+  --surface: light-dark(#fff, #181b21);
+  --line: light-dark(#dce3eb, #333b46);
+  --quiet: light-dark(#53647a, #abb8cb);
+  --teal: light-dark(#0f766e, #2dd4bf);
+  --soft: light-dark(#e5f4f1, #173332);
+  --track: light-dark(#e5ecef, #303b44);
+  --pass: light-dark(#136343, #79e1ad);
+  --pass-bg: light-dark(#e7f6ee, #19382d);
+  --miss: light-dark(#92480b, #ffca7b);
+  --miss-bg: light-dark(#fff3dd, #412f19);
+  --gutter: clamp(16px, 2.1vw, 28px);
+  font-variant-numeric: tabular-nums;
+}
+.stApp :is(button, a):focus-visible {outline: 2px solid var(--teal); outline-offset: 3px}
+.stApp .stMainBlockContainer {max-width: 1250px; padding-inline: clamp(24px,4vw,64px)}
+.stApp .stMainBlockContainer, .stApp .stHtml {min-width: 0}
+.stApp .stMainBlockContainer {container-type: inline-size}
+.stHtml .symbol {height: 17px; width: 17px; flex-shrink: 0; display:inline-block; background:currentColor; mask-size:contain; mask-repeat:no-repeat}
+.stHtml :is(h1,h2,h3,p,dl,dt,dd) {margin: 0; padding: 0; color: inherit; line-height: 1.5}
+.stHtml :is(h1,h2,h3) {line-height: 1.34; font-weight: 650; letter-spacing: -.025em}
+.stHtml h1 {font-size: 1.875rem; letter-spacing: -.04em; font-weight: 700}
+.stHtml h2 {font-size: 1.23rem}
+.stHtml h3 {font-size: 1.075rem}
+.stHtml p, .stHtml .dim {color: var(--quiet); font-size: .9rem; margin-top: 5px}
+.stHtml .pagehead, .recohead, .sectiontitle, .brand, .product, .result, .period, .direction>div:first-child {
+  display: flex; align-items: center; gap: 12px;
+}
+.pagehead, .recohead {justify-content: space-between; flex-wrap: wrap}
+.stHtml .pagehead {margin: 0 0 8px}
+.pagehead>div {flex: 1 1 360px}
+.period {color: var(--quiet); font-size: .8rem; gap: 7px; white-space: nowrap}
+.stHtml .sectiontitle {justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap:4px 12px; margin-top: 8px}
+.stHtml .sectiontitle p {margin: 0; font-size: .84rem}
+.stApp [data-testid="stCaptionContainer"] {opacity:1}
+.stApp [data-testid="stCaptionContainer"] p, .stApp .stCaption p {font-size: .8125rem; color: var(--quiet)}
+/* Sidebar. Gunakan key dari Python, tanpa kelas CSS acak. */
+.stApp .stSidebar[data-collapsed="false"] {max-width: 17.25rem}
+.stSidebar [data-testid="stSidebarUserContent"] {padding-inline: 0}
+.stHtml .brand {font-size: 1.04rem; font-weight: 680; letter-spacing: -.03em; margin: 0 8px 16px; gap: 10px}
+.brand span {border-radius: 8px; padding: 7px; display: inline-flex; background: var(--teal); color: light-dark(white,#082825)}
+.stHtml .brand .symbol {height: 21px; width: 21px}
+.st-key-navigasi .stPageLink a {padding: 10px 12px; min-height: 43px; border-radius: 7px}
+.st-key-navigasi .stPageLink a p {font-size: .875rem; font-weight: 500; white-space:normal; overflow-wrap:break-word}
+.st-key-navigasi .stPageLink a:hover {background-color: color-mix(in srgb,var(--teal) 7%, transparent)}
+.st-key-terpilih .stPageLink a {background-color: var(--soft); color: var(--teal)}
+.st-key-terpilih .stPageLink a :is(span,p) {color: var(--teal)}
+.st-key-terpilih .stPageLink a p {font-weight: 650}
+.footnav {margin: 16px 8px 0; color: var(--quiet); border-top: 1px solid var(--line); padding: 20px 4px; font-size: .81rem; line-height: 1.75}
+.footnav a {display:inline-flex; gap:6px; align-items:center; margin-top:12px; color: var(--teal); font-weight: 550; text-decoration: none}
+.footnav a:hover {text-decoration: underline}
+.stHtml .footnav .symbol {width: 15px; height: 15px}
+/* Panel keputusan. Satu bidang untuk pilihan tema dan bukti. */
+.st-key-rekomendasi, .st-key-grafik, .st-key-filter, .st-key-plot, .compare, .chosen, .empty {
+  background-color: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+}
+.st-key-grafik, .st-key-plot {padding: 20px var(--gutter)}
+.st-key-filter {padding: 16px var(--gutter) 8px}
+.st-key-rekomendasi {padding: 0 var(--gutter)}
+:is(.st-key-tema,.st-key-grafik_pilih) [role="radiogroup"] {
+  display:flex; width:100%; gap: 0 24px; border: 0; border-bottom: 1px solid var(--line);
+  border-radius: 0; background: transparent; justify-content: flex-start; flex-wrap: wrap;
+}
+:is(.st-key-tema,.st-key-grafik_pilih) button[role="radio"] {
+  padding: 12px 3px; min-height: 48px; flex: 0 0 auto; border: 0; border-bottom: 2px solid transparent;
+  border-radius: 0; background: transparent; color: var(--quiet); box-shadow:none; margin: 0; transition: color .14s ease;
+}
+:is(.st-key-tema,.st-key-grafik_pilih) button[role="radio"] p {font-size: .875rem; font-weight: 550}
+:is(.st-key-tema,.st-key-grafik_pilih) button[role="radio"]:hover {color:var(--teal)}
+:is(.st-key-tema,.st-key-grafik_pilih) button[aria-checked="true"] {background-color:transparent !important; color:var(--teal); border-color: var(--teal)}
+:is(.st-key-tema,.st-key-grafik_pilih) button[aria-checked="true"] p {font-weight: 650}
+.st-key-grafik {padding-top: 0}
+.st-key-grafik [data-testid="stVegaLiteChart"] .mark-text text {fill: currentColor}
+.stApp [data-testid="stCaptionContainer"] {color:var(--quiet); opacity:1}
+.stApp .st-key-navigasi .stElementContainer {margin-block:-2px}
+.stApp .st-key-navigasi a {margin:0; min-height:44px}
+.st-key-navigasi .stPageLink a [data-testid="stIconMaterial"] {font-size:1.2rem}
+.st-key-grafik .sectiontitle {display:block; margin-top: 4px}
+.st-key-grafik .sectiontitle p {margin-top: 6px; font-size:.91rem}
+.stHtml .recohead {margin: 20px 0}
+.stHtml .recohead h2 {max-width: 100%; flex: 1 1 320px; text-wrap: pretty}
+.result {font-size: .8rem; gap: 6px; padding: 4px 9px; border-radius: 6px; font-weight: 600}
+.pass {background:var(--pass-bg); color:var(--pass)}
+.miss {background:var(--miss-bg); color:var(--miss)}
+.pair, .twocol {display:grid; grid-template-columns: minmax(0,1.08fr) minmax(0,1fr); gap: 24px}
+.products {display:flex; flex-direction:column; gap: 18px; justify-content:center}
+.product {gap: 12px}
+.product>div {min-width: 0}
+.product strong {display:block; overflow-wrap:anywhere; font-size:.895rem; font-weight:600; line-height:1.45}
+.product small {display:block; font-size:.8rem; color: var(--quiet); margin-top:3px}
+.product .letter {font-size:.875rem; font-weight:650; color: var(--teal); background:var(--soft);
+  height:34px; flex:0 0 34px; border-radius:7px; display:grid; place-items:center}
+.directions {border-left:1px solid var(--line); padding-left:var(--gutter)}
+.directions>strong {font-size:.875rem; font-weight:600}
+.direction>div:first-child {margin: 12px 0 6px; font-size:.84rem}
+.direction strong {font-weight:600}
+.direction span {font-size:.8rem; color:var(--quiet)}
+.direction b {margin-left:auto; font-weight:650; color:var(--teal); font-size:.94rem}
+.rail {background:var(--track); border-radius:2px; height:7px; overflow:hidden}
+.rail i {display:block; height:100%; background:var(--teal); border-radius:2px}
+.reason {margin-top:22px; padding:15px 0 18px; color:var(--quiet); font-size:.89rem; line-height:1.6; border-top:1px solid var(--line)}
+/* Total tidak bergantung pada bundel yang sedang terbuka. */
+.stHtml .stats {display:flex; gap:0; padding: 10px 0}
+.stats>div {flex:1; padding: 0 var(--gutter); border-left:1px solid var(--line)}
+.stats>div:first-child {border:0; padding-left:2px}
+.stats>div:last-child {padding-right:0}
+.stats dt {font-size:.87rem; font-weight:550}
+.stats dd:first-of-type {font-size:2rem; font-weight:650; letter-spacing:-.04em; line-height:1.3; margin:4px 0}
+.stats dd:last-child {font-size:.8rem; color:var(--quiet)}
+/* Tabel ringkas dengan baris dan kolom berlabel. */
+.compare {overflow:auto}
+.stHtml .compare table {margin:0; width:100%; font-size:.875rem; border-collapse:collapse}
+.stHtml .compare :is(th,td) {padding:11px 18px; text-align:right; border:0; white-space:nowrap; font-weight:450}
+.stHtml .compare th:first-child {text-align:left}
+.stHtml .compare thead th {font-size:.8rem; font-weight:600; color:var(--quiet); background:color-mix(in srgb, currentColor 5%, transparent)}
+.stHtml .compare td {width:18%}
+.stHtml .compare tr {border-bottom:1px solid var(--line)}
+.stHtml .compare tr:last-child {border:0}
+.stHtml .compare thead tr:last-child {border-bottom:1px solid var(--line)}
+.stHtml .compare tr td:nth-child(3) {font-weight:650}
+.stHtml .compare tbody tr:hover {background:color-mix(in srgb, var(--teal) 5%, transparent)}
+.stHtml .compare td:last-child, .bases, .active-count {color:var(--quiet)}
+.stHtml .compare .below {color:var(--miss)}
+.bases {font-size:.8rem; margin-top:10px}
+.chosen {padding:20px var(--gutter)}
+.chosen .recohead {margin:0 0 16px}
+.why {font-size:.88rem; color:var(--miss); margin-top:16px; font-weight:550}
+.active-count {font-size:.84rem; font-weight:550}
+.empty {text-align:center; padding:40px 20px}
+.empty .symbol {width:32px; height:32px; color:var(--quiet); margin-bottom:8px}
+.stApp .stDownloadButton button {background:var(--teal); color:light-dark(white,#062a26); font-weight:550; border-color:var(--teal)}
+.stApp .stDownloadButton button:hover {filter:brightness(1.07)}
+.stApp .stDownloadButton button span {color:inherit}
+@container (max-width: 710px) {
+  .pair, .twocol {grid-template-columns:minmax(0,1fr); gap:20px}
+  .directions {border:0; border-top:1px solid var(--line); padding:16px 0 0}
+  .stats dd:first-of-type {font-size:1.75rem}
+  .stHtml .pagehead {gap:8px}
+  .stHtml .pagehead>div {flex-basis:100%}
+  .stHtml h1 {font-size:1.75rem}
+  .stHtml h2 {font-size:1.14rem}
+  .stHtml .compare :is(th,td) {padding:10px 12px}
+}
+@container (max-width: 545px) {
+  .stHtml .stats {display:grid; gap:10px; padding:2px 0}
+  .stats>div,.stats>div:first-child {display:grid; grid-template-columns:1fr auto; gap:0 12px; padding:0 2px 9px;
+    border:0; border-bottom:1px solid var(--line)}
+  .stats>div:last-child {padding-bottom:0; border-bottom:0}
+  .stats dd:first-of-type {grid-row:1/3; grid-column:2; align-self:center; margin:0}
+  .st-key-tema [role="radiogroup"] {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px}
+  .st-key-tema button[role="radio"] {min-width:0; width:100%; padding:10px 0}
+  .st-key-tema button[role="radio"] p {text-align:center; font-size:.8125rem; line-height:1.4; white-space:normal}
+  .st-key-grafik_pilih [role="radiogroup"] {display:grid; grid-template-columns:repeat(2,1fr); gap:0 10px}
+  .st-key-grafik_pilih button[role="radio"] {min-height:42px; padding:8px 2px}
+  .recohead {gap:10px}
+  .stHtml .compare :is(th,td) {padding:10px 6px; white-space:normal; font-size:.81rem}
+  .stHtml .compare th:first-child {padding-left:10px}
+  .stHtml .compare td {width:auto; white-space:nowrap}
+  .stHtml .compare thead th {font-size:.77rem}
+  .direction>div:first-child {gap:8px}
+}
+@media (max-width: 640px) {
+  .stApp .stMainBlockContainer {padding-inline:16px}
+  .stApp [data-testid="stTextInputField"], .stApp .stNumberInput input {font-size:16px}
+  .stApp :is(.stButton,.stDownloadButton) button {min-height:44px}
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.st-key-tema,.st-key-grafik_pilih) button[role="radio"] {transition:none}
+}
+
+
+/* Pastikan tiga opsi status dan kolom angka tetap terjangkau di layar kecil. */
+.stApp .st-key-pilih_status [role="radiogroup"] {width:100%}
+.stApp .st-key-pilih_status button[role="radio"] {min-height:40px; padding-inline:6px; flex:1 1 auto}
+.stApp .st-key-pilih_status button[role="radio"] p {font-size:.85rem; font-weight:550}
+.stApp .st-key-pilih_status button[aria-checked="true"] {color: var(--teal); background-color:var(--soft)}
+.stApp .st-key-filter .stButton button {min-height:40px}
+.stApp .st-key-filter .stButton button p {font-size:.85rem}
+.stApp .st-key-filter .stButton button:focus-visible {outline:2px solid var(--teal)}
+@container (max-width:670px) {
+  .st-key-filter [data-testid="stColumn"] {min-width:100%; flex-basis:100%}
+  .st-key-filter [data-testid="stHorizontalBlock"]:has([data-testid="stColumn"]) {flex-wrap:wrap}
+}
+@container (max-width:480px) {
+  .stApp .st-key-pilih_status button[role="radio"] p {font-size:.81rem}
+  .st-key-filter .st-key-cepat button, .st-key-filter .st-key-reset button {padding-inline:3px}
+  .st-key-filter .active-count {font-size:.8rem}
+}
+.st-key-cepat button p {color:var(--teal); font-weight:600}
+.st-key-reset button p {color:var(--quiet)}
+.st-key-filter :is(.st-key-cepat, .st-key-reset) button:hover {background-color:var(--soft)}
+.st-key-filter :is(.st-key-cepat, .st-key-reset) button {padding-inline:4px}
+.st-key-plot .plot-title {font-size:1rem}
+.why {text-wrap:pretty}
